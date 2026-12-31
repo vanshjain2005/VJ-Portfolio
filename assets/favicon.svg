@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vj-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17141f"/>
+      <stop offset="100%" stop-color="#09080c"/>
+    </linearGradient>
+    <linearGradient id="vj-border" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="vj-pearl" x1="14" y1="16" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#dcd9e7"/>
+      <stop offset="100%" stop-color="#f4f3f6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#vj-bg)" stroke="url(#vj-border)" stroke-width="1.5"/>
+  <path d="M15.5 20L24 44L32.5 20" stroke="url(#vj-pearl)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.5 20V36.5C44.5 40.9183 40.9183 44.5 36.5 44.5C34.2 44.5 32.3 43.5 31 42" stroke="url(#vj-pearl)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="43.5" r="3" fill="#4ade80"/>
+</svg>

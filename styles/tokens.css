@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+@property --sheen {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --bg: #09080c;
+  --bg-2: #100e15;
+  --bg-3: #16141c;
+  --surface: #ffffff09;
+  --surface-2: #ffffff0f;
+  --surface-solid: #141219;
+  --line: #ffffff17;
+  --line-2: #ffffff29;
+  --line-3: #ffffff47;
+  --text: #f4f3f6;
+  --text-2: #aeabb8;
+  --text-3: #75727f;
+  --green: #4ade80;
+  --halo: #ffffff8c;
+  --glow-text: 0 0 18px #ffffff47, 0 0 2px #ffffff80;
+  --nav-h: 64px;
+  --container: 1320px;
+  --px: clamp(16px, 4vw, 56px);
+  --section-py: clamp(64px, 7.5vw, 116px);
+  --head-gap: clamp(32px, 4.5vw, 60px);
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-quart: cubic-bezier(.25, 1, .5, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --f-display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --f-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --lg-blur: 16px;
+  --lg-ease: cubic-bezier(.22, 1, .36, 1);
+  --lg-h-sm: 40px;
+  --lg-h-md: 46px;
+  --lg-h-lg: 52px;
+  --lg-shadow: 0 10px 26px -12px #000000d1, 0 3px 8px -3px #00000080;
+  --scroll-p: 0;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --lg-blur: 12px;
+  }
+}
+
+@media (min-width: 1760px) {
+  :root {
+    --container: 1500px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --container: 1760px;
+    --section-py: clamp(96px, 5.5vw, 150px);
+  }
+}
