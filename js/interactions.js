@@ -783,7 +783,7 @@ export function initInteractions(data) {
     requestAnimationFrame(() => selectExpertiseMode(0));
   }
 
-  /* ── 7. Command Palette (⌘K / Ctrl+K) ── */
+  /* ── 7. Quick Search ── */
   const cmdTriggers = Array.from(document.querySelectorAll(".cmd-trigger"));
   const cmdCloseBtn = document.getElementById("cmd-close-btn");
 
@@ -848,7 +848,7 @@ export function initInteractions(data) {
   function renderCmdList() {
     if (!cmdList) return;
     if (!filteredCmds.length) {
-      cmdList.innerHTML = `<li class="cmd-empty">No matching commands found.</li>`;
+      cmdList.innerHTML = `<li class="cmd-empty">No matching results found.</li>`;
       return;
     }
     if (selectedCmdIdx >= filteredCmds.length) selectedCmdIdx = 0;
@@ -941,18 +941,8 @@ export function initInteractions(data) {
     });
   }
 
-  /* ── Global Keyboard Shortcuts, Escape & Focus Trapping ── */
+  /* ── Global Escape & Focus Trapping ── */
   document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (cmdEl && !cmdEl.hidden) {
-        closeCmdPalette(true);
-      } else {
-        openCmdPalette(document.activeElement);
-      }
-      return;
-    }
-
     if (e.key === "Escape") {
       if (activeOverlay === "cmd") {
         e.preventDefault();

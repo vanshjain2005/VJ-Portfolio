@@ -118,6 +118,23 @@
   font-size: 12px;
 }
 
+.nav-search-btn {
+  width: var(--lg-h-sm);
+  height: var(--lg-h-sm);
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-search-btn .lg-ico {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+}
+
 .nav-burger {
   display: none;
   width: 44px;
@@ -2903,13 +2920,22 @@
 
 .footer-name span {
   display: inline-block;
-  transition: transform .35s var(--ease-expo), color .3s;
+  cursor: default;
+  will-change: transform;
+  transition: transform .35s var(--ease-expo), color .3s, text-shadow .35s var(--ease-expo);
 }
 
 @media (hover: hover) {
   .footer-name span:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8%);
     color: #fff;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-name span:hover {
+    transform: none;
   }
 }
 
@@ -3101,7 +3127,7 @@
   }
 }
 
-/* ── Command Palette (⌘K) ── */
+/* ── Quick Search ── */
 .cmd-panel {
   max-width: 580px;
   padding: 0;

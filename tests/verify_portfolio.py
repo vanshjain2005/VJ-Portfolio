@@ -479,7 +479,7 @@ def verify_desktop(browser, base_url: str, ground_truth: dict):
     verify_focus_trap(page, "#project-modal", "desktop-modal")
 
     # Single-active-overlay rule: opening #cmd-palette while #project-modal is open closes #project-modal
-    page.keyboard.press("Control+k")
+    page.evaluate("() => document.getElementById('cmd-open-btn').click()")
     page.wait_for_timeout(180)
     assert modal.is_hidden(), "Single-active-overlay violated: #project-modal stayed open when #cmd-palette opened"
     cmd_palette = page.locator("#cmd-palette")
@@ -523,14 +523,17 @@ def verify_desktop(browser, base_url: str, ground_truth: dict):
     page.keyboard.press("Escape")
     page.wait_for_timeout(150)
 
-    # Open via #cmd-open-btn and close via Escape -> restores focus to #cmd-open-btn
+    # Open via #cmd-open-btn and close via Escape -> restores focus to #cmd-open-btn; Ctrl+K must not open it
+    page.keyboard.press("Control+k")
+    page.wait_for_timeout(120)
+    assert cmd_palette.is_hidden(), "Ctrl+K shortcut should be removed"
     cmd_btn.click()
     page.wait_for_timeout(150)
     page.keyboard.press("Escape")
     page.wait_for_timeout(150)
     assert cmd_palette.is_hidden()
     assert page.evaluate("() => document.activeElement && document.activeElement.id === 'cmd-open-btn'")
-    print("[PASS] Command Palette (Ctrl+K) focus, filter, project execution, trap & Escape restore verified")
+    print("[PASS] Search button (#cmd-open-btn) focus, filter, project execution, trap, Escape restore & no Ctrl+K verified")
 
     # 6. Expertise dual-mode tablist
     page.locator("#expertise").scroll_into_view_if_needed()
@@ -710,15 +713,14 @@ def verify_mobile_viewport(browser, base_url: str, width: int, height: int, capt
         f"[{label}] Escape on mobile menu did not restore focus to #nav-burger"
     )
 
-    # Overlay handoff focus restoration: open .mobile-menu -> Ctrl+K -> Escape -> activeElement !== BODY
+    # Mobile search button opens & closes #cmd-palette and restores focus; Ctrl+K stays disabled
     if width == 390:
-        burger.click()
-        page.wait_for_timeout(180)
-        assert not mobile_menu.is_hidden()
         page.keyboard.press("Control+k")
-        page.wait_for_timeout(180)
-        assert mobile_menu.is_hidden(), "Overlay handoff failed: #mobile-menu stayed open on Ctrl+K"
+        page.wait_for_timeout(120)
         cmd_palette = page.locator("#cmd-palette")
+        assert cmd_palette.is_hidden(), f"[{label}] Ctrl+K shortcut should be removed"
+        page.locator("#cmd-open-btn").click()
+        page.wait_for_timeout(180)
         assert not cmd_palette.is_hidden()
         assert page.evaluate("() => document.activeElement && document.activeElement.id === 'cmd-input'")
         page.keyboard.press("Escape")
@@ -727,10 +729,10 @@ def verify_mobile_viewport(browser, base_url: str, width: int, height: int, capt
         restored = page.evaluate(
             "() => ({ tag: document.activeElement ? document.activeElement.tagName : null, id: document.activeElement ? document.activeElement.id : null })"
         )
-        assert restored["tag"] and restored["tag"] != "BODY", (
-            f"[{label}] Overlay handoff Escape lost focus to BODY: {restored}"
+        assert restored["id"] == "cmd-open-btn", (
+            f"[{label}] Search Escape lost focus: {restored}"
         )
-        print(f"[PASS] {label} overlay handoff (.mobile-menu -> Ctrl+K -> Escape) restored focus to {restored}")
+        print(f"[PASS] {label} search button open/Escape restored focus to {restored}")
 
     print(f"[PASS] {label} menu open, body lock, Tab trap & Escape restore verified")
 

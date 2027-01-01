@@ -41,8 +41,8 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="lg lg-frost lg-btn lg-sm cmd-trigger" id="cmd-open-btn" aria-label="Open command palette (Ctrl+K or Cmd+K)" aria-haspopup="dialog" aria-controls="cmd-palette">
-          <span class="lg-label mono">⌘K</span>
+        <button type="button" class="lg lg-frost lg-btn lg-sm cmd-trigger nav-search-btn" id="cmd-open-btn" aria-label="Search" aria-haspopup="dialog" aria-controls="cmd-palette">
+          <svg class="lg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <a class="lg lg-crystal lg-btn lg-sm nav-cta magnetic" href="#contact">
           <span class="lg-label">Hire Me</span>
@@ -408,7 +408,7 @@
           <span class="label">// STATUS</span>
           <p><span class="dot" aria-hidden="true"></span><span id="footer-status-text">Open for New Clients</span></p>
           <a class="u-link" href="#work">View Work</a>
-          <button type="button" class="lg-pill cmd-trigger" id="footer-cmd-btn">Command Palette ⌘K</button>
+          <button type="button" class="lg-pill cmd-trigger" id="footer-cmd-btn">Search</button>
         </div>
         <div class="footer-connect">
           <span class="label">// CONNECT</span>
@@ -438,16 +438,16 @@
     <div class="glass modal-panel project-modal-panel" id="project-modal-panel"></div>
   </div>
 
-  <!-- ── COMMAND PALETTE (⌘K) ── -->
-  <div class="modal-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+  <!-- ── QUICK SEARCH ── -->
+  <div class="modal-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
     <div class="glass modal-panel cmd-panel">
       <div class="cmd-head">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <label class="sr-only" for="cmd-input">Search sections, projects, and actions</label>
-        <input class="cmd-input" id="cmd-input" type="search" placeholder="Jump to section, open project, or run action..." autocomplete="off" />
-        <button type="button" class="lg-pill cmd-esc" id="cmd-close-btn" aria-label="Close command palette">ESC</button>
+        <input class="cmd-input" id="cmd-input" type="search" placeholder="Search sections, projects, or actions..." autocomplete="off" />
+        <button type="button" class="lg-pill cmd-esc" id="cmd-close-btn" aria-label="Close search">ESC</button>
       </div>
-      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Search results"></ul>
       <div class="cmd-foot">
         <span class="label">↑↓ Navigate</span>
         <span class="label">↵ Execute</span>
